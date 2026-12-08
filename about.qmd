@@ -1,0 +1,46 @@
+---
+title: "About"
+toc: false
+---
+
+## Background
+
+I'm a Staff-level Analytics Engineer and Product Data Analyst with **16 years of experience** building scalable data models, experimentation systems, and Python analytics tooling for high-volume consumer products.
+
+My work sits at the intersection of **Analytics Engineering**, **Product Data Analysis**, and **Analytics-track Data Science**—building reliable SQL/Python infrastructure so product, finance, and leadership teams make faster, higher-confidence decisions.
+
+---
+
+## Experience Highlights
+
+- **Independent Analytics Consultant** *(Aug 2026 – Present)*  
+  Advise independent studios on analytics stack architecture, event telemetry schemas, self-serve KPI dashboards, and pre-launch cohort diagnostics.
+- **Staff Analyst, AI R&D — Take-Two Interactive** *(Jan 2025 – Apr 2026)*  
+  Evaluated third-party AI pilots and internal R&D prototypes; cut daily reporting runtimes by **70%** via AWS Lambda incremental JSON-to-relational SQL pipelines and automated EC2 reporting; prototyped an LLM-assisted research triage pipeline calibrated against SME-graded papers.
+- **Principal & Senior Data Analyst — Zynga** *(2009 – Dec 2024)*  
+  Owned backend SQL, Python statistical tooling, Databricks notebooks, and JupyterHub front end for a company-wide A/B testing platform spanning **30+ products** (CUPED, permutation tests, sample bias correction, 12-hour SLA); automated the migration of **1,000+ self-serve reports** (saving a month on the roadmap); authored a Bokeh Python visualization library powering **80%** of visualizations on the new platform; optimized Apache Airflow batch ETLs and 100M-user reactivation pipelines; provided senior data oversight for annual SOX audits, earnings calls, and QBRs.
+
+---
+
+## Core Technical Stack
+
+- **SQL & Warehouses:** PostgreSQL, Amazon Redshift, Amazon Aurora, Vertica, Databricks SQL, Spark SQL, DuckDB
+- **Modeling & Orchestration:** dbt Core, Apache Airflow, AWS (Lambda, EC2), Git & GitHub Actions CI/CD
+- **Python & Experimentation:** pandas, NumPy, SciPy, scikit-learn, PySpark, pytest, CUPED & permutation testing, Selenium, BeautifulSoup
+- **BI & Visualization:** Tableau, Looker, Bokeh, Plotly, Seaborn, JupyterHub, Quarto
+
+---
+
+## Education
+
+- **B.S., Atmospheric and Oceanic Sciences (Concentration in Meteorology)** — San Francisco State University
+- **B.S., Data Analytics *(In Progress)*** — Western Governors University
+
+---
+
+## Contact
+
+- **Email:** [terrancejseddon@gmail.com](mailto:terrancejseddon@gmail.com)
+- **LinkedIn:** [linkedin.com/in/terranceseddon](https://www.linkedin.com/in/terranceseddon/)
+- **GitHub:** [github.com/TerranceJSeddon](https://github.com/TerranceJSeddon)
+- **Location:** Gilroy, CA (Bay Area Hybrid / Remote)

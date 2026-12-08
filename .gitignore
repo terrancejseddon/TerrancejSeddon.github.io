@@ -1,0 +1,10 @@
+# Quarto build artifacts
+_site/
+.quarto/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+/.quarto/
+**/*.quarto_ipynb

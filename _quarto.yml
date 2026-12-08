@@ -1,0 +1,35 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Terrance Seddon"
+  description: "Staff Analytics Engineer & Product Data Analyst — SQL, Python, dbt Core, Airflow, and Experimentation at Scale."
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: projects/index.qmd
+        text: Projects
+      - href: notes/index.qmd
+        text: Technical Notes
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/TerranceJSeddon
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/terranceseddon/
+        aria-label: LinkedIn
+  page-footer:
+    left: "© 2026 Terrance Seddon"
+    right: "Built with Quarto · Hosted on GitHub Pages"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    code-copy: true
+    link-external-newwindow: true

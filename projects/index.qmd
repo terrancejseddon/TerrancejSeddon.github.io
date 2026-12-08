@@ -1,0 +1,9 @@
+---
+title: "Projects"
+subtitle: "Production-grade analytics engineering pipelines, experimentation analyses, and Python tooling."
+listing:
+  contents: "*.qmd"
+  type: default
+  sort: "date desc"
+  fields: [title, subtitle, categories, date]
+---

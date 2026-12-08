@@ -1,0 +1,66 @@
+---
+title: "Subscription & Telemetry Analytics Warehouse"
+subtitle: "End-to-end B2C ELT warehouse modeling MRR waterfalls, right-censored retention cohorts, identity stitching, and SCD Type 2 plan history."
+date: 2026-12-08
+categories: [Analytics Engineering, dbt Core, DuckDB, Apache Airflow, Python, SQL]
+---
+
+[View Source Code on GitHub](https://github.com/TerranceJSeddon/subscription-analytics-warehouse){.btn .btn-primary .btn-sm .mb-3}
+
+## Executive Summary
+
+- **Business Problem:** Product and Finance teams pulling directly from raw billing webhooks and raw clickstream telemetry consistently get conflicting numbers on Monthly Recurring Revenue (MRR), trial conversion, and cohort retention due to webhook retries, anonymous pre-signup events, late-arriving mobile logs, and refunds.
+- **Solution:** Built a deterministic, test-gated ELT warehouse (`PulseStream`) that ingests messy B2C subscription and telemetry data into DuckDB, models it through layered `dbt Core` transformations (`staging → intermediate → Kimball star-schema marts` + SCD Type 2 snapshot + incremental event fact table), orchestrates execution via a lean single-container Dockerized Apache Airflow DAG, and exports clean CSV/Parquet extracts for executive BI.
+- **Verified Run Metrics (10,000-User Dataset):**
+  - **188,460** raw rows ingested idempotently (`10,000` users, `7,583` subscription webhooks, `14,939` invoices, `155,934` events)
+  - **84 / 84** `dbt build` checks passing (`WARN=0, ERROR=0`) across both full-refresh and incremental passes (`2.13s` locally)
+  - **\$275,719.42** gross revenue reconciled to **\$269,761.70** net revenue (`\$3,819.16` refunds, `\$2,138.56` chargebacks) with **\$0.00** drift
+  - **\$889.35 → \$36,185.44** monthly MRR progression across 2025 (NRR `91.6%–95.8%`, `3,320` paid subscribers / `49.1%` trial-to-paid conversion)
+
+---
+
+## Architecture
+
+```{mermaid}
+flowchart LR
+    A[Python Synthetic Generator<br/>6 Injected Failure Modes] --> B[Idempotent DuckDB Loader<br/>raw.* schema]
+    B --> C[dbt Core Staging<br/>Dedupe + Clean]
+    C --> D[dbt Snapshot<br/>SCD Type 2]
+    D --> E[dbt Intermediate & Marts<br/>Kimball Star Schema + Incremental]
+    E --> F[dbt Data & Financial Tests<br/>67 Automated Checks]
+    F --> G[Read-Only BI Exporter<br/>CSV & Parquet]
+    G --> H[Tableau Public<br/>Executive Dashboard]
+    I[Dockerized Apache Airflow<br/>SequentialExecutor, max_active_runs=1] -. orchestrates .-> A
+    J[GitHub Actions CI<br/>ruff + pytest + full & incremental dbt] -. gates PRs .-> F
+```
+
+---
+
+## Six Real-World Failure Modes Solved
+
+Instead of using a clean tutorial CSV, the deterministic generator (`seed=42`) injects six production data bugs and verifies via `pytest` that every anomaly exists before dbt runs:
+
+| Production Failure Mode | Observed Raw Anomaly Count | Engineering Solution |
+| :--- | ---: | :--- |
+| Duplicate billing webhooks | 574 invoices / 296 subscriptions | Deterministic `ROW_NUMBER() ... ORDER BY ingested_at DESC` in `staging` + `unique` tests |
+| Pre-auth anonymous telemetry | 19,883 events (`user_id IS NULL`) | 1:1 `device_id → user_id` stitching (`int_identity_stitching`) guarded by `event_id` uniqueness |
+| Plan upgrades / downgrades | 459 mid-lifecycle state changes | Non-overlapping validity intervals (`int_subscription_months`) + dbt SCD Type 2 `snap_user_subscriptions` |
+| Late-arriving mobile telemetry | 6,760 events delayed 24–72 hours | Incremental `fct_events` (`delete+insert`, `unique_key='event_id'`) with 3-day sliding lookback |
+| Partial refunds & chargebacks | 490 negative invoice rows | Separate gross/refund/chargeback/net columns in `fct_invoices` + custom SQL reconciliation test |
+| Dirty tracking strings | 3,102 platforms / 192 countries | Standardized mapping (`usa ` → `US`, `iOS ` → `ios`, nulls → `unknown`) + `accepted_values` tests |
+
+---
+
+## Key Architectural Tradeoffs
+
+1. **DuckDB vs. Cloud Warehouse (and Single-Writer Safety):** DuckDB enables zero-cost, <3-second local and CI execution using ANSI/PostgreSQL-compatible SQL. Because DuckDB is single-writer, Airflow runs with `SequentialExecutor`, `max_active_runs=1`, and a Linux-native named Docker volume (`duckdb_data`) while exporting CSV/Parquet extracts to the host. Migrating to Snowflake, Redshift, or Databricks in multi-tenant production requires changing only the dbt adapter in `profiles.yml`.
+2. **Isolated `/opt/airflow/dbt_venv` Inside Docker:** Apache Airflow 2.10 pins strict versions of `click`, `pydantic`, and `opentelemetry` that clash with `dbt-core 1.12`. Installing `dbt-core` and `dbt-duckdb` in a dedicated container virtualenv eliminates dependency conflicts cleanly.
+3. **Explicit UTC Timezone Normalization:** Initial verification caught a silent December MRR cliff caused by DuckDB casting bare `DATE` values using the host OS timezone (`PST = UTC-8`). Converting all `TIMESTAMPTZ` fields via `AT TIME ZONE 'UTC'` guarantees identical month-end MRR and cohort boundaries across Windows laptops, Linux Docker containers, and UTC GitHub Actions CI.
+4. **Right-Censored Monotonic Cohort Retention:** Incomplete maturity windows (e.g., Month-6 retention for an October signup cohort) evaluate to `NULL` rather than misleading `0.0%` values, and rolling N-day retention (`>= N` days) prevents window-width artifacts.
+5. **Testing Both Full-Refresh and Incremental Builds in CI:** `.github/workflows/ci.yml` executes `--full-refresh` followed by a second incremental `dbt build` pass on every Pull Request so the `{% if is_incremental() %}` SQL branch on `fct_events` is actually executed and verified in CI.
+
+---
+
+## Executive Dashboard (Tableau Public)
+
+*(Tableau Public interactive dashboard embed — MRR Waterfall, Cohort Retention Heatmap, and Trial-to-Paid Funnel — will be linked here upon completion of Milestone 5.)*

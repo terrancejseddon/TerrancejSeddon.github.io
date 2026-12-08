@@ -1,0 +1,58 @@
+---
+title: "Terrance Seddon"
+subtitle: "Staff Analytics Engineer & Product Data Analyst"
+toc: false
+---
+
+::: {.hero-lead}
+16 years turning complex product telemetry and legacy reporting into tested data models, experimentation platforms, and self-serve analytics tooling across consumer products (Take-Two Interactive, Zynga, and independent studio consulting).
+:::
+
+[View Projects](projects/index.qmd){.btn .btn-primary .me-2}
+[Technical Notes](notes/index.qmd){.btn .btn-outline-secondary .me-2}
+[About & Background](about.qmd){.btn .btn-outline-secondary}
+
+---
+
+## Core Focus
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+### Analytics Engineering
+Dimensional modeling, dbt Core pipelines, Airflow ETL optimization (60–70% runtime reductions), automated migrations (1,000+ reports), and SOX financial audit validation.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Experimentation & Product Analytics
+Scaled a central A/B testing platform across 30+ products (12-hour SLA) featuring CUPED variance reduction, permutation tests, interaction analysis, and retention/LTV modeling.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Python Tooling & Automation
+Internal Bokeh visualization package adopted for 80% of org-wide reporting, 10-year telemetry taxonomy drift auditing, AWS Lambda/EC2 pipelines, and AI-assisted research triage.
+:::
+
+:::
+
+---
+
+## Featured Case Study
+
+::: {.project-card}
+### [Subscription & Telemetry Analytics Warehouse](projects/subscription-analytics-warehouse.qmd)
+
+End-to-end B2C subscription and clickstream ELT warehouse handling six injected production failure modes—duplicate billing webhooks, pre-auth anonymous device stitching, SCD Type 2 plan transitions, 72-hour late-arriving mobile telemetry, partial refunds/chargebacks, and dirty tracking fields.
+
+- **Verified Pipeline Output:** 188,460 raw rows → 16 dbt models, 1 SCD2 snapshot, 67 data & financial reconciliation tests (`84/84` passing, `0` warnings across full-refresh and incremental builds), orchestrated via a 6-task serialized Dockerized Apache Airflow DAG.
+- **Stack:** `Python` · `DuckDB` · `dbt Core` · `Dockerized Apache Airflow` · `GitHub Actions CI` · `Tableau Public`
+
+[Read Full Case Study →](projects/subscription-analytics-warehouse.qmd){.me-3}
+[GitHub Repository →](https://github.com/TerranceJSeddon/subscription-analytics-warehouse)
+:::
+
+---
+
+## Latest Technical Note
+
+- **[Scaling an Experimentation Platform Across 30+ Products Without Becoming a Bottleneck](notes/scaling-experimentation-30-products.qmd)** — Architectural lessons on keeping core KPI definitions standardized while giving individual product teams self-serve custom metrics, CUPED variance reduction, and sample-bias guardrails.

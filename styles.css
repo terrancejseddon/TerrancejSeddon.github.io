@@ -1,0 +1,30 @@
+/* Minimal layout and typography polish on top of Quarto's cosmo theme */
+
+body {
+  line-height: 1.65;
+}
+
+.hero-lead {
+  font-size: 1.15rem;
+  color: #374151;
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0 1.5rem 0;
+  background-color: #ffffff;
+}
+
+.project-card h3 {
+  margin-top: 0;
+}
+
+.stack-tags {
+  font-size: 0.9rem;
+  color: #4b5563;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

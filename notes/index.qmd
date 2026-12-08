@@ -1,0 +1,9 @@
+---
+title: "Technical Notes"
+subtitle: "Practical lessons from 16 years building analytics infrastructure, experimentation systems, and SQL/Python tooling."
+listing:
+  contents: "*.qmd"
+  type: default
+  sort: "date desc"
+  fields: [title, subtitle, categories, date]
+---

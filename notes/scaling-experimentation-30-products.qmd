@@ -1,0 +1,41 @@
+---
+title: "Scaling an Experimentation Platform Across 30+ Products Without Becoming a Bottleneck"
+subtitle: "How to standardize core executive KPIs while giving individual product teams self-serve custom metrics and statistical rigor."
+date: 2026-12-08
+categories: [Experimentation, Analytics Engineering, Architecture, CUPED]
+---
+
+When an organization grows from three products to thirty, centralized A/B testing platforms almost always fail in one of two opposite ways:
+
+1. **Over-centralization:** Every product team has to file a ticket with Central Analytics to add a single feature-specific metric. The central team becomes a multi-week bottleneck, and product analysts revert to ad-hoc notebooks with inconsistent p-values and sample-ratio checks.
+2. **Total decentralization:** Every team builds its own experiment readout script. Retention and revenue definitions drift across products, executives can't compare experiments across the portfolio, and statistical edge cases (peeking, sample bias, overlapping test interference) go uncaught.
+
+Over ten feature releases and a full architecture redesign supporting 30+ titles at Zynga (under a 12-hour response SLA), the design that actually held up separated **governance of the statistical engine** from **ownership of product-specific metrics**.
+
+---
+
+## 1. Lock the Core Metrics Layer, Modularize the Extension Layer
+
+Instead of hardcoding every product metric inside a monolithic readout script:
+
+- **Standardized Core Layer (Central Ownership):** Retention, revenue, payer conversion, engagement, and guardrail metrics live in one shared, audited SQL definition. Every product gets identical definitions out of the box—so a "+1.5% D7 retention lift" means the exact same thing across all 30 products and reconciles to Finance/QBR reporting.
+- **Self-Serve Extension Layer (Product Team Ownership):** Product analysts register dozens of custom feature metrics through a clean configuration/SQL contract (strictly enforcing grain: one row per `user_id` per experiment exposure window). The central statistical package automatically ingests those custom metrics and runs the exact same validation, bias correction, and visualization pipeline on them—without a single ticket to Central Analytics.
+
+---
+
+## 2. Bake Statistical Guardrails Into the Platform, Not Just Wiki Docs
+
+Writing a Confluence page about sample bias or variance reduction doesn't stop hurried teams from shipping flawed readouts before a launch deadline. Putting guardrails directly into the Python statistical package does:
+
+- **CUPED Variance Reduction:** Pre-experiment covariates dramatically narrow confidence intervals on noisy consumer revenue and engagement metrics, letting teams reach statistical significance faster without inflating false positives.
+- **Permutation Tests & Sample Bias Adjustments:** Heavy-tailed consumer monetization data routinely violates textbook normal/t-test assumptions. Supporting non-parametric permutation tests and post-experiment bias adjustments directly in the shared package raised statistical rigor across teams that would never have implemented them from scratch.
+- **Overlapping Experiment Interaction Checks:** Running simultaneous tests on the same user base creates confounding. Explicitly checking shared cohorts for interaction effects caught multiple cases where two features showed statistically significant lift *together* even when neither showed lift in isolation.
+
+---
+
+## 3. Treat Internal Analytics Tooling Like a Product
+
+The fastest way to kill adoption of a central platform is forcing analysts to switch tools without reducing their daily friction.
+
+- **Invest in onboarding wrappers and documentation:** Wrapping complex visualization and readout steps into a clean internal Python package drove adoption far faster than mandates ever could.
+- **Run live office hours and training:** Pairing platform releases with hands-on SQL/experimentation education for both analysts and PMs cut repetitive ad-hoc questions and raised experiment design quality upstream—before bad splits ever hit production.
