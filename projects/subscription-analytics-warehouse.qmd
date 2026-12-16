@@ -5,7 +5,8 @@ date: 2026-12-08
 categories: [Analytics Engineering, dbt Core, DuckDB, Apache Airflow, Python, SQL]
 ---
 
-[View Source Code on GitHub](https://github.com/TerranceJSeddon/subscription-analytics-warehouse){.btn .btn-primary .btn-sm .mb-3}
+[View Source Code on GitHub](https://github.com/TerranceJSeddon/subscription-analytics-warehouse){.btn .btn-primary .btn-sm .me-2 .mb-3}
+[Open Interactive Tableau Dashboard](https://public.tableau.com/app/profile/terrance.seddon/viz/PulseStreamB2CSubscriptionTelemetryExecutiveDashboard/PulseStreamExecutiveDashboard){.btn .btn-outline-secondary .btn-sm .mb-3}
 
 ## Executive Summary
 
@@ -61,6 +62,12 @@ Instead of using a clean tutorial CSV, the deterministic generator (`seed=42`) i
 
 ---
 
-## Executive Dashboard (Tableau Public)
+## Executive Dashboard & Warehouse Lineage
 
-*(Tableau Public interactive dashboard embed — MRR Waterfall, Cohort Retention Heatmap, and Trial-to-Paid Funnel — will be linked here upon completion of Milestone 5.)*
+- **Live Interactive Dashboard:** [PulseStream — B2C Subscription & Telemetry Executive Dashboard on Tableau Public](https://public.tableau.com/app/profile/terrance.seddon/viz/PulseStreamB2CSubscriptionTelemetryExecutiveDashboard/PulseStreamExecutiveDashboard)
+
+[![PulseStream Executive Dashboard Preview](assets/pulsestream_dashboard_preview.png)](https://public.tableau.com/app/profile/terrance.seddon/viz/PulseStreamB2CSubscriptionTelemetryExecutiveDashboard/PulseStreamExecutiveDashboard)
+
+### End-to-End dbt Core Lineage DAG
+
+![PulseStream dbt Core Lineage Graph](assets/pulsestream_dbt_lineage.png)

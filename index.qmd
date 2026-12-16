@@ -48,6 +48,7 @@ End-to-end B2C subscription and clickstream ELT warehouse handling six injected 
 - **Stack:** `Python` · `DuckDB` · `dbt Core` · `Dockerized Apache Airflow` · `GitHub Actions CI` · `Tableau Public`
 
 [Read Full Case Study →](projects/subscription-analytics-warehouse.qmd){.me-3}
+[Interactive Dashboard →](https://public.tableau.com/app/profile/terrance.seddon/viz/PulseStreamB2CSubscriptionTelemetryExecutiveDashboard/PulseStreamExecutiveDashboard){.me-3}
 [GitHub Repository →](https://github.com/TerranceJSeddon/subscription-analytics-warehouse)
 :::
 
